@@ -14,7 +14,7 @@ jobs:
       - name: Build Code
         id: build
         run: |
-              bash -c 'source /home/hitl/.espressif/tools/activate_idf_v6.1.sh && idf.py fullclean && idf.py -DMAKE_SIMULATOR=1 build'
+              bash -c 'source /home/hitl/.espressif/tools/activate_idf_v6.1.sh && idf.py fullclean && idf.py -j "$(nproc)" -DMAKE_SIMULATOR=1 build'
       - name: Upload Code
         id: upload
         run: |
