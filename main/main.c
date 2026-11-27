@@ -289,7 +289,7 @@ void primary_task(void *pvParameters)
             primary_gps.num_sats);
         #endif
         
-        flight_update(primary_baro.altitude_agl, primary_baro_vel.velocity, primary_baro_vel.average_velocity, primary_low_g_acc.acc_y);
+        flight_update(primary_baro.altitude_agl, primary_baro_vel.velocity, primary_baro_vel.average_velocity, primary_low_g_acc.acc_x);
         
         ascent_telemetry_t latest_telemetry_payload = {
             .timestamp = esp_timer_get_time() / 1000, // convert us to ms

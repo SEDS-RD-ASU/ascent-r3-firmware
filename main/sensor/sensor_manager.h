@@ -42,6 +42,8 @@ typedef struct {
     uint8_t num_sats;
 } gps_sample_t;
 
+// Rocket must be stationary and vertical at startup for body-frame alignment
+// IMU samples returned by poll_sensors use rocket body-frame coordinates.
 typedef struct {
     int64_t timestamp;
     float acc_x;
@@ -78,6 +80,7 @@ void baro_update(barometer_sample_t baro, barometer_velocity_t *baro_vel);
 
 esp_err_t poll_gps(gps_sample_t *gps);
 
+// Simulator samples are replayed from flash packets and are already body-frame.
 void feed_fake_flight_data(barometer_sample_t baro, barometer_velocity_t baro_vel, acc_sample_t high_g, acc_sample_t low_g, grav_sample_t grav, gyr_sample_t gyr, gps_sample_t gps);
 
 #endif

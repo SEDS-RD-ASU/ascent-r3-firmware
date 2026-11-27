@@ -83,7 +83,7 @@ bool flight_update(
     float barometric_agl,
     float barometric_velocity,
     float average_barometric_velocity,
-    float xacc
+    float body_x_acceleration
 ) {
     // this function will be called at 50 Hz durring flight, thus every tick is 20 ms
 
@@ -116,7 +116,7 @@ bool flight_update(
         case FS_ON_PAD:
             cfg = atomic_load(&flight_config); // reload the config in case it was changed
 
-            if (xacc > cfg.lift_off_acceleration_threshold) {
+            if (body_x_acceleration > cfg.lift_off_acceleration_threshold) {
                 lift_off_counter++;
             } else {
                 lift_off_counter = 0;
@@ -132,7 +132,7 @@ bool flight_update(
             break;
 
         case FS_BOOSTER:
-            if (xacc < cfg.burnout_acceleration_threshold) {
+            if (body_x_acceleration < cfg.burnout_acceleration_threshold) {
                 booster_burnout_counter++;
             } else {
                 booster_burnout_counter = 0;
@@ -144,13 +144,13 @@ bool flight_update(
             break;
 
         case FS_COAST_BOOSTER:
-            if (xacc > cfg.lift_off_acceleration_threshold) {
+            if (body_x_acceleration > cfg.lift_off_acceleration_threshold) {
                 sustainer_ignition_counter++;
             } else {
                 sustainer_ignition_counter = 0;
             }
 
-            if (average_barometric_velocity < 0 && fabsf(xacc) < cfg.apogee_acceleration_threshold) {
+            if (average_barometric_velocity < 0 && fabsf(body_x_acceleration) < cfg.apogee_acceleration_threshold) {
                 booster_apogee_counter++;
             } else {
                 booster_apogee_counter = 0;
@@ -166,7 +166,7 @@ bool flight_update(
             break;
 
         case FS_SUSTAINER:
-            if (xacc < cfg.burnout_acceleration_threshold) {
+            if (body_x_acceleration < cfg.burnout_acceleration_threshold) {
                 sustainer_burnout_counter++;
             } else {
                 sustainer_burnout_counter = 0;
@@ -178,7 +178,7 @@ bool flight_update(
             break;
 
         case FS_COAST_SUSTAINER:
-            if (average_barometric_velocity < 0 && fabsf(xacc) < cfg.apogee_acceleration_threshold) {
+            if (average_barometric_velocity < 0 && fabsf(body_x_acceleration) < cfg.apogee_acceleration_threshold) {
                 sustainer_apogee_counter++;
             } else {
                 sustainer_apogee_counter = 0;
